@@ -1,0 +1,203 @@
+/* ============================================================
+   Minimal academic single-page site — pure CSS, no framework
+   ============================================================ */
+
+/* ---------- design tokens ---------- */
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f6f8fa;
+  --text: #24292f;
+  --text-muted: #57606a;
+  --heading: #1f2328;
+  --link: #4a6fa5;
+  --link-hover: #2d4d7a;
+  --border: #d8dee4;
+  --badge-bg: #eef2f7;
+  --badge-text: #4a6fa5;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --content-width: 56rem;
+}
+
+html[data-theme="dark"] {
+  --bg: #0d1117;
+  --bg-soft: #161b22;
+  --text: #c9d1d9;
+  --text-muted: #8b949e;
+  --heading: #e6edf3;
+  --link: #7b9cc9;
+  --link-hover: #a5c2e8;
+  --border: #30363d;
+  --badge-bg: #1c2733;
+  --badge-text: #7b9cc9;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- base ---------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  color: var(--heading);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+h1 { font-size: 2rem; margin: 0 0 0.5rem; }
+h2 {
+  font-size: 1.35rem;
+  margin: 2.5rem 0 1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+}
+h3 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+
+p { margin: 0 0 1rem; }
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+a:hover { color: var(--link-hover); text-decoration: underline; }
+
+.muted { color: var(--text-muted); font-size: 0.92rem; }
+
+/* ---------- theme toggle ---------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.theme-toggle:hover { color: var(--link); }
+
+html[data-theme="light"] .icon-moon { display: none; }
+html[data-theme="dark"] .icon-sun { display: none; }
+
+/* ---------- layout ---------- */
+.content {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 3rem;
+}
+
+.plain-list {
+  margin: 0 0 1.25rem;
+  padding-left: 1.4rem;
+}
+.plain-list li { margin-bottom: 0.45rem; }
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2.25rem 0;
+}
+
+/* ---------- about header ---------- */
+.about-header {
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.tagline { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 1rem; }
+
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.social-icons a {
+  color: var(--text-muted);
+  display: inline-flex;
+}
+.social-icons a:hover { color: var(--link); }
+
+.profile {
+  margin: 0;
+  flex-shrink: 0;
+  text-align: center;
+}
+.profile img {
+  width: 11rem;
+  height: 11rem;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+}
+.profile figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ---------- publications ---------- */
+.pub-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.pub {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: space-between;
+}
+
+.pub-info { min-width: 0; }
+
+.pub-title { margin: 0 0 0.3rem; font-size: 1rem; }
+.pub-title a { color: var(--heading); }
+.pub-title a:hover { color: var(--link); }
+
+.pub-authors { margin: 0 0 0.3rem; font-size: 0.92rem; }
+
+.pub-meta {
+  margin: 0;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  white-space: nowrap;
+}
+
+.pub-preview { flex-shrink: 0; align-self: center; }
+.pub-preview img {
+  width: 7.5rem;
+  border-radius: 0.4rem;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 600px) {
+  .about-header { flex-direction: column-reverse; gap: 1.5rem; }
+  .profile { align-self: center; }
+  .profile img { width: 9rem; height: 9rem; }
+  .pub { flex-direction: column; }
+  .pub-preview { align-self: flex-start; }
+}
