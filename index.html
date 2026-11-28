@@ -40,39 +40,24 @@
           </button>
         </div>
       </div>
-      <figure class="profile">
-        <img src="assets/img/IMG_5725.jpg" alt="Shang Liu">
-      </figure>
     </section>
 
     <!-- ============ Bio ============ -->
     <p>
       Shang Liu is a PhD student at the <a href="https://louisville.edu/" target="_blank" rel="noopener">University of Louisville</a> from 25 Fall,
       where he is under the guidance of <a href="https://liuzey.com/" target="_blank" rel="noopener">Dr. Zeyan Liu</a>.
+      His research focuses on AI safety and security, including LLM security and robustness of AI systems.
     </p>
 
     <!-- ============ Projects ============ -->
-    <ul class="plain-list">
-      <li>
-        <a href="https://github.com/liuup/claude-code-analysis" target="_blank" rel="noopener">claude-code-analysis</a>:
-        Core Developer. The source code analysis document of the Claude Code agentic architecture. It has achieved 2k+ stars.
-      </li>
-      <li>
-        <a href="https://github.com/liuup/overleaf_vertical" target="_blank" rel="noopener">overleaf_vertical</a>:
-        Core Developer. Force the Overleaf editor and preview to display top-bottom instead of side-by-side.
-      </li>
-      <li>
-        <a href="https://github.com/ccfddl/ccf-deadlines" target="_blank" rel="noopener">ccf-deadlines</a>:
-        Contributor. An open-source website for tracking conference deadlines.
-        <a href="https://github.com/ccfddl/ccf-deadlines/commits/main/?author=liuup" target="_blank" rel="noopener">Commits history</a>.
-      </li>
-      <li>
-        <a href="https://github.com/WenyanLiu/CCFrank4dblp" target="_blank" rel="noopener">CCFrank4dblp</a>:
-        Contributor. A browser extension displaying the CCF recommended rank of international conferences and journals in dblp,
-        Google Scholar, Connected Papers, Semantic Scholar and Web of Science search results.
-        <a href="https://github.com/WenyanLiu/CCFrank4dblp/commits/master/?author=liuup" target="_blank" rel="noopener">Commits history</a>.
-      </li>
-    </ul>
+    <p>
+      He is also the contributor for open-source projects:
+      <a href="https://github.com/liuup/claude-code-analysis" target="_blank" rel="noopener">claude-code-analysis</a>,
+      <a href="https://github.com/liuup/overleaf_vertical" target="_blank" rel="noopener">overleaf_vertical</a>,
+      <a href="https://github.com/ccfddl/ccf-deadlines" target="_blank" rel="noopener">ccf-deadlines</a> (<a href="https://github.com/ccfddl/ccf-deadlines/commits/main/?author=liuup" target="_blank" rel="noopener">commits</a>),
+      <a href="https://github.com/liuup/dsh-latex-tools" target="_blank" rel="noopener">dsh-latex-tools</a>, and
+      <a href="https://github.com/WenyanLiu/CCFrank4dblp" target="_blank" rel="noopener">CCFrank4dblp</a> (<a href="https://github.com/WenyanLiu/CCFrank4dblp/commits/master/?author=liuup" target="_blank" rel="noopener">commits</a>).
+    </p>
 
     <!-- ============ Academic Services ============ -->
     <ul class="plain-list">
@@ -85,24 +70,32 @@
     <!-- ============ Publications ============ -->
     <div class="pub-list">
       <article class="pub">
-        <div class="pub-info">
-          <h3 class="pub-title">
-            <a href="https://arxiv.org/abs/2409.10561" target="_blank" rel="noopener">DrLLM: Prompt-Enhanced Distributed Denial-of-Service Resistance Method with Large Language Models</a>
-          </h3>
-          <p class="pub-authors">Zhenyu Yin*, <strong>Shang Liu</strong>, Guangyuan Xu</p>
-          <p class="pub-meta">
-            <span class="badge">ICASSP'25</span>
-            <span class="muted">arXiv:2409.10561, 2024</span>
-            <a href="https://arxiv.org/abs/2409.10561" target="_blank" rel="noopener">[paper]</a>
-          </p>
-        </div>
         <div class="pub-preview">
-          <img src="assets/img/publication_preview/random_2.png" alt="DrLLM preview" loading="lazy">
+          <button class="pub-preview-btn" id="pub-preview-btn" aria-label="Enlarge preview image">
+            <img src="assets/img/publication_preview/drllm.png" alt="DrLLM framework" loading="lazy">
+          </button>
+        </div>
+        <div class="pub-info">
+          <h3 class="pub-title">DrLLM: Prompt-Enhanced Distributed Denial-of-Service Resistance Method with Large Language Models</h3>
+          <p class="pub-authors">Zhenyu Yin*<sup>1</sup>, <strong>Shang Liu</strong><sup>1</sup>, Guangyuan Xu<sup>1</sup></p>
+          <p class="pub-affiliation"><sup>1</sup>University of Chinese Academy of Sciences</p>
+          <p class="pub-meta">
+            <span class="pub-venue">ICASSP'25</span>
+            <span class="meta-sep">·</span>
+            <a href="https://arxiv.org/abs/2409.10561" target="_blank" rel="noopener">[Paper]</a>
+            <span class="meta-sep">·</span>
+            <a href="https://github.com/liuup/DrLLM" target="_blank" rel="noopener">[Github]</a>
+          </p>
         </div>
       </article>
     </div>
 
   </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <img src="" alt="Enlarged preview">
+  </div>
 
   <script src="assets/js/main.js"></script>
 </body>
